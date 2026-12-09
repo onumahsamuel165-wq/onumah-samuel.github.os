@@ -66,6 +66,7 @@ section h2{font-size:clamp(28px,5vw,42px);letter-spacing:-.02em;max-width:20ch}
 .portrait{position:relative;aspect-ratio:4/5;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(150deg,#12402f,#0c1d17 60%,#2a2008);max-width:380px;width:100%}
 .portrait strong{position:absolute;inset:0;display:grid;place-items:center;font:700 clamp(64px,14vw,120px) var(--head);color:rgba(240,180,60,.9);letter-spacing:-.03em}
 .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cap{position:absolute;left:14px;bottom:14px;font:500 12px var(--mono);letter-spacing:.06em;color:var(--fg);background:rgba(9,16,14,.78);border:1px solid var(--line);border-radius:99px;padding:6px 12px}
 .about p{margin:14px 0 0;color:#c4d3cc;max-width:60ch}
 .facts{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
 .facts li{border-left:2px solid var(--gold);padding:2px 0 2px 16px;font-size:15px;color:#c4d3cc}
@@ -110,7 +111,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </div></header>
 <main>
 <section id="about"><div class="wrap about">
- <div class="portrait"><strong aria-hidden="true">OSN</strong><img data-opt src="photo.jpg" alt="Onumah Samuel Nomo"></div>
+ <div class="portrait"><strong aria-hidden="true">OSN</strong><img data-opt src="photo.jpg" alt="A web designer's workspace with a laptop and a lamp"><span class="cap" hidden>My workspace</span></div>
  <div><p class="eyebrow">About</p><h2>Technology that people can actually use.</h2>
   <p>I'm a web developer and designer who enjoys turning ideas into working websites and apps. I care about pages that load fast, look clear on a phone and are easy to keep up to date.</p>
   <p>Alongside client work, I share what I learn about IT online, so more people can use technology with confidence.</p>
@@ -146,7 +147,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <footer><div class="wrap"><span>© <span id="yr">2026</span> Onumah Samuel Nomo</span><a href="#top">Back to top</a></div></footer>
 <script>
 document.getElementById('yr').textContent=new Date().getFullYear();
-document.querySelectorAll('img[data-opt]').forEach(i=>{const rm=()=>i.remove();i.addEventListener('error',rm);if(i.complete&&i.naturalWidth===0)rm()});
+document.querySelectorAll('img[data-opt]').forEach(i=>{const cap=i.parentNode.querySelector('.cap'),rm=()=>i.remove(),ok=()=>{if(cap)cap.hidden=false};i.addEventListener('error',rm);i.addEventListener('load',ok);if(i.complete){if(i.naturalWidth===0)rm();else ok()}});
 document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{
  const t=b.dataset.copy;let ok=false;
  try{await navigator.clipboard.writeText(t);ok=true}catch(e){
