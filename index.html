@@ -96,12 +96,16 @@ section h2{font-size:clamp(28px,5vw,42px);letter-spacing:-.02em;max-width:20ch}
 .contact-list .btn{padding:10px 16px;font-size:14px}
 footer{border-top:1px solid var(--line);padding-block:28px;color:var(--mute);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media (max-width:820px){.hero .wrap,.about,.feature{grid-template-columns:1fr}.stage{max-width:460px}nav ul{gap:12px;font-size:13px}.logo span{display:none}.portrait{max-width:300px}}
+nav{flex-wrap:wrap}
+.menubtn{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;place-items:center}
+.menubtn svg{width:22px;height:22px}
+@media (max-width:820px){.menubtn{display:grid}nav ul{display:none;width:100%;flex-direction:column;gap:0;justify-content:flex-start;padding-bottom:8px}nav ul.open{display:flex}nav ul a{display:block;padding:13px 4px;border-top:1px solid var(--line);font-size:16px;color:var(--fg)}.hero .wrap,.about,.feature{grid-template-columns:1fr}.stage{max-width:460px}nav ul{gap:12px;font-size:13px}.portrait{max-width:300px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
 </style>
 </head><body><div class="top"><div class="wrap"><nav aria-label="Main">
  <a class="logo" href="#top"><b>OS</b><span>Onumah Samuel</span></a>
- <ul><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#work">Work</a></li><li><a href="#writing">Writing</a></li><li><a href="#contact">Contact</a></li></ul>
+ <button class="menubtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+ <ul id="menu"><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#work">Work</a></li><li><a href="#writing">Writing</a></li><li><a href="#contact">Contact</a></li></ul>
 </nav></div></div>
 <header class="hero" id="top"><div class="wrap">
  <div>
@@ -183,6 +187,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </main>
 <footer><div class="wrap"><span>© <span id="yr">2026</span> Onumah Samuel Nomo</span><a href="#top">Back to top</a></div></footer>
 <script>
+const mb=document.getElementById('menuBtn'),mn=document.getElementById('menu');
+const setMenu=o=>{mn.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Close menu':'Open menu')};
+mb.onclick=()=>setMenu(!mn.classList.contains('open'));
+mn.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 const post=document.getElementById('post'),rb=document.getElementById('readBtn'),cp=document.getElementById('closePost');
 const openPost=(on,scroll)=>{post.hidden=!on;rb.setAttribute('aria-expanded',on);rb.textContent=on?'Hide the post':'Read the post';if(on&&scroll)post.scrollIntoView({behavior:'smooth',block:'start'})};
 rb.onclick=()=>openPost(post.hidden,true);cp.onclick=()=>{openPost(false);document.getElementById('writing').scrollIntoView()};
